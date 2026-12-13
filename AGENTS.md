@@ -1,0 +1,90 @@
+# pi-remote-control
+
+An extension for the [Pi coding agent](https://pi.dev) that lets a control center follow and steer a
+running Pi session: session activity goes out, prompts and commands come in.
+
+The control center is a separate repository,
+[pi-mission-control](https://github.com/tkislan/pi-mission-control), written by the owner of this
+one: a relay with persistence, in Rust
+([0002](docs/decisions/0002-write-the-control-center-in-rust.md)). It has no code yet.
+
+How the two talk is **not decided**: transport, authentication, message format, and which repository
+owns the protocol. Do not settle any of these in passing while writing code. Ask, then record the
+answer as a decision.
+
+## Knowledge base
+
+`docs/` is the project's memory. The next agent knows only what is in this repository, so keeping
+`docs/` current is part of every task, in the same change as the code.
+
+**Before you start**, read [`docs/README.md`](docs/README.md), the index, and open every entry that
+touches your task.
+
+**Before you finish**, write down what you decided or learned:
+
+| What | Where |
+| --- | --- |
+| A choice between real alternatives that later work builds on | `docs/decisions/NNNN-short-title.md` |
+| How something works that the code does not show: architecture, the protocol, Pi behavior found by testing, approaches that failed and why | `docs/<topic>.md` |
+| A rule that every task has to follow | this file |
+
+- Add each new file to the index with a one-line summary.
+- A decision takes the next free number and the headings of
+  [`0001`](docs/decisions/0001-run-typescript-source-without-a-build.md), which follow
+  [MADR](https://adr.github.io/madr/). Never rewrite an accepted decision: add a new one and set the
+  old one's status to `superseded by NNNN`.
+- A topic page describes the present. Edit it in place and delete what is no longer true.
+- Record what was verified or what the owner decided. Label anything else as an open question.
+- Leave out what the code or `git log` already shows.
+- When `docs/` and the code disagree, find out which one is right and fix the other.
+- Do not keep project knowledge only in your tool's private memory.
+- This repository is public: no credentials, internal hostnames, or personal data.
+
+## Commands
+
+```
+npm ci
+npm run typecheck
+npm run dev        # the pinned Pi version, with this extension loaded from source
+```
+
+There is no build step. There is no test script yet either: the first test adds
+`"test": "node --test \"test/*.test.ts\""`, which needs no test framework. Ask before adding a
+dependency.
+
+## Writing the extension
+
+The entry point is `src/index.ts`, named in `package.json` under `pi.extensions`.
+
+Read the API in `node_modules/@earendil-works/pi-coding-agent/docs/extensions.md`, with working
+examples in `examples/extensions/` of the same package. They match the installed version;
+<https://docs.pi.dev/latest/extensions> may be ahead of it.
+
+- Never open a socket, timer, or watcher in the factory function: Pi also runs it when no session
+  starts. Open them in `session_start` and close them in a `session_shutdown` handler that is safe to
+  run twice.
+- `/new`, `/resume`, `/fork`, `/clone`, and `/reload` replace the extension instance:
+  `session_shutdown` on the old one, then a new factory call and `session_start`. Keep session state
+  inside the factory function: except on `/reload`, Pi reuses the loaded module, so module-level
+  variables keep the old session's values. Pi does not close your connections, and a `pi` or `ctx`
+  kept from the old instance throws when used.
+- Handle every socket `error` event and every promise rejection. Pi catches what an event handler
+  throws, but an error from a later callback ends the Pi process and the user's session with it.
+- `pi.sendUserMessage()` needs `deliverAs: "steer"` or `"followUp"` while the agent is running.
+  Without it, Pi rejects the message.
+- Check `ctx.hasUI` before dialogs and notifications, and `ctx.mode === "tui"` before anything that
+  draws in the terminal. Pi also runs in RPC, JSON, and print modes.
+- Packages that Pi supplies at runtime (`@earendil-works/pi-coding-agent`, `pi-agent-core`, `pi-ai`,
+  and `pi-tui` in the same scope, and `typebox`) go in `peerDependencies` as `"*"` and in
+  `devDependencies` with an exact version, never in `dependencies`.
+
+## Security
+
+Pi runs commands with the permissions of the user who started it and does not ask before every tool
+call. Anyone who can send a prompt through this extension therefore has a shell on that machine.
+
+- Act on nothing from the control center until the connection is authenticated.
+- Validate every inbound message before using it.
+- Keep credentials out of logs, error messages, and the session.
+- Outbound session data holds prompts, file contents, and command output. Treat all of it as
+  sensitive.
