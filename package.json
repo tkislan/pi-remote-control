@@ -22,5 +22,8 @@
     "@earendil-works/pi-coding-agent": "1.10.0",
     "@types/node": "22.20.8",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "vscode-jsonrpc": "10.0.2"
   }
 }

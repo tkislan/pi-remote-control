@@ -8,9 +8,12 @@ The control center is a separate repository,
 one: a relay with persistence, in Rust
 ([0002](docs/decisions/0002-write-the-control-center-in-rust.md)). It has no code yet.
 
-How the two talk is **not decided**: transport, authentication, message format, and which repository
-owns the protocol. Do not settle any of these in passing while writing code. Ask, then record the
-answer as a decision.
+The two speak JSON-RPC 2.0, and the extension uses `vscode-jsonrpc`. Read
+[0003](docs/decisions/0003-speak-json-rpc-with-vscode-jsonrpc.md) before using it.
+
+The rest is **not decided**: transport, authentication, the methods and their parameters, and which
+repository owns the protocol. Do not settle any of these in passing while writing code. Ask, then
+record the answer as a decision.
 
 ## Knowledge base
 
