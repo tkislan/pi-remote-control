@@ -25,6 +25,8 @@ what belongs here and how to keep it current.
   the OpenAPI schema that pi-mission-control publishes
 - [0010](decisions/0010-report-session-details-and-git-state.md): what the extension reports about the session
   and its git repository, and when
+- [0011](decisions/0011-lint-and-format-with-oxlint-and-oxfmt.md): lint with oxlint, format with oxfmt, and
+  check both in CI
 
 ## Topics
 

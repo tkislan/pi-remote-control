@@ -63,12 +63,18 @@ touches your task.
 ```
 npm ci
 npm run typecheck
+npm run lint
+npm run format     # writes; npm run format:check only checks
 npm run dev        # the pinned Pi version, with this extension loaded from source
 ```
 
-There is no build step. There is no test script yet either: the first test adds
-`"test": "node --test \"test/*.test.ts\""`, which needs no test framework. Ask before adding a
-dependency.
+There is no build step. CI runs the typecheck, the linter, and the format check, so run them before you
+finish. After changing a `uses:` line in `.github/workflows/`, run
+[`gh actions-lock`](https://github.com/github/gh-actions-lock), or CI fails.
+
+There is no test script yet: the first test adds `"test": "node --test \"test/*.test.ts\""`, which needs no
+test framework, and a CI step for it. Tests that need a relay use `ws` as a development dependency, because
+Node has no WebSocket server. Ask before adding any other dependency.
 
 ## Writing the extension
 
@@ -86,6 +92,8 @@ examples in `examples/extensions/` of the same package. They match the installed
   inside the factory function: except on `/reload`, Pi reuses the loaded module, so module-level
   variables keep the old session's values. Pi does not close your connections, and a `pi` or `ctx`
   kept from the old instance throws when used.
+- Add WebSocket handlers with `addEventListener`, not `ws.onmessage =`: the linter finds an unhandled promise
+  only in the first form.
 - Handle every socket `error` event and every promise rejection. Pi catches what an event handler
   throws, but an error from a later callback ends the Pi process and the user's session with it.
 - `pi.sendUserMessage()` needs `deliverAs: "steer"` or `"followUp"` while the agent is running.

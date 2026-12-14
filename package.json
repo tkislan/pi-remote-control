@@ -3,6 +3,27 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "scripts": {
+    "dev": "pi -e .",
+    "typecheck": "tsc",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "vscode-jsonrpc": "10.0.2"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "22.20.8",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
   "engines": {
     "node": ">=22.19.0"
   },
@@ -10,20 +31,5 @@
     "extensions": [
       "./src/index.ts"
     ]
-  },
-  "scripts": {
-    "dev": "pi -e .",
-    "typecheck": "tsc"
-  },
-  "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "*"
-  },
-  "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.10.0",
-    "@types/node": "22.20.8",
-    "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "vscode-jsonrpc": "10.0.2"
   }
 }
