@@ -8,12 +8,27 @@ The control center is a separate repository,
 one: a relay with persistence, in Rust
 ([0002](docs/decisions/0002-write-the-control-center-in-rust.md)). It has no code yet.
 
-The two speak JSON-RPC 2.0, and the extension uses `vscode-jsonrpc`. Read
-[0003](docs/decisions/0003-speak-json-rpc-with-vscode-jsonrpc.md) before using it.
+How the two work together is decided. Read these before writing connection code, together with
+[Pi behavior](docs/pi-behavior.md):
 
-The rest is **not decided**: transport, authentication, the methods and their parameters, and which
-repository owns the protocol. Do not settle any of these in passing while writing code. Ask, then
-record the answer as a decision.
+- [0003](docs/decisions/0003-speak-json-rpc-with-vscode-jsonrpc.md): JSON-RPC 2.0, through
+  `vscode-jsonrpc`
+- [0004](docs/decisions/0004-connect-with-a-websocket-the-extension-opens.md): over a WebSocket that the
+  extension opens to the relay
+- [0005](docs/decisions/0005-authenticate-the-extension-with-an-api-key.md): authenticated with an API key
+- [0006](docs/decisions/0006-connect-automatically-from-environment-variables.md): configured with
+  environment variables; main sessions connect automatically, subagents do not
+- [0007](docs/decisions/0007-limit-remote-control-to-prompts-stop-clear-and-dialogs.md): the control center
+  can send prompts, stop the agent, run `/clear`, and answer dialogs
+- [0008](docs/decisions/0008-catch-up-by-session-entry-id.md): after every connect, the extension sends
+  what the relay is missing
+- [0010](docs/decisions/0010-report-session-details-and-git-state.md): it also reports session details and
+  the git state
+
+The methods and their parameters are **not defined yet**. They will come from the OpenAPI schema that
+pi-mission-control publishes
+([0009](docs/decisions/0009-take-the-protocol-from-an-openapi-schema.md)). Do not invent
+them while writing code: ask.
 
 ## Knowledge base
 
@@ -86,7 +101,10 @@ examples in `examples/extensions/` of the same package. They match the installed
 Pi runs commands with the permissions of the user who started it and does not ask before every tool
 call. Anyone who can send a prompt through this extension therefore has a shell on that machine.
 
-- Act on nothing from the control center until the connection is authenticated.
+- Connect over `wss://` and never turn off certificate checks: the certificate is the only proof that
+  the other side is the real relay. Plain `ws://` is for a relay on the same machine.
+- Never take the relay URL or the API key from the project folder. A cloned repository could otherwise
+  send the session to someone else's relay.
 - Validate every inbound message before using it.
 - Keep credentials out of logs, error messages, and the session.
 - Outbound session data holds prompts, file contents, and command output. Treat all of it as
