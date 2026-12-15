@@ -28,6 +28,8 @@ what belongs here and how to keep it current.
   check both in CI
 - [0012](decisions/0012-catch-up-by-last-entry-and-entry-count.md): what is sent, and how the relay catches up
   after a reconnect, by the last entry and the entry count
+- [0013](decisions/0013-upload-subagent-sessions-from-their-files.md): the parent's extension uploads its
+  subagents' session files
 
 ## Topics
 

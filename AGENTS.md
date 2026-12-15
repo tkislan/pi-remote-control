@@ -22,6 +22,8 @@ How the two work together is decided. Read these before writing connection code,
   can send prompts, stop the agent, run `/clear`, and answer dialogs
 - [0012](docs/decisions/0012-catch-up-by-last-entry-and-entry-count.md): after every connect, the extension
   sends what the relay is missing
+- [0013](docs/decisions/0013-upload-subagent-sessions-from-their-files.md): it also uploads the session files
+  of its subagents
 - [0010](docs/decisions/0010-report-session-details-and-git-state.md): it also reports session details and
   the git state
 

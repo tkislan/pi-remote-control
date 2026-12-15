@@ -14,6 +14,10 @@ when the pinned Pi version changes.
 - Others run inside the same process, through the SDK. They share `process.env` and `globalThis` with the
   main session, and run in `print` mode with `ctx.hasUI` false unless their host sets something else.
 - `/new` keeps the loaded module. `/reload` runs it again, but `globalThis` survives.
+- The two most used subagent extensions, `pi-subagents` 0.90.0 and `@tintinweb/pi-subagents` 0.27.0, save each
+  subagent as a session file whose header names the parent's file in `parentSession`, in a folder beside the
+  parent's file named after it or after its session ID. Read in their source, not tested. pi-mission-control's
+  [notes on subagents](https://github.com/tkislan/pi-mission-control/blob/main/docs/kb/pi-subagents.md) have more.
 
 ## Dialogs
 
