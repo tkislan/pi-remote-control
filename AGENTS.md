@@ -20,8 +20,8 @@ How the two work together is decided. Read these before writing connection code,
   environment variables; main sessions connect automatically, subagents do not
 - [0007](docs/decisions/0007-limit-remote-control-to-prompts-stop-clear-and-dialogs.md): the control center
   can send prompts, stop the agent, run `/clear`, and answer dialogs
-- [0008](docs/decisions/0008-catch-up-by-session-entry-id.md): after every connect, the extension sends
-  what the relay is missing
+- [0012](docs/decisions/0012-catch-up-by-last-entry-and-entry-count.md): after every connect, the extension
+  sends what the relay is missing
 - [0010](docs/decisions/0010-report-session-details-and-git-state.md): it also reports session details and
   the git state
 

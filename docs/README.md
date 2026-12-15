@@ -19,14 +19,15 @@ what belongs here and how to keep it current.
   automatically when the environment variables are set; keep subagents out
 - [0007](decisions/0007-limit-remote-control-to-prompts-stop-clear-and-dialogs.md): what the control center
   can do in a session
-- [0008](decisions/0008-catch-up-by-session-entry-id.md): what is sent, and how the relay catches up after a
-  reconnect
+- [0008](decisions/0008-catch-up-by-session-entry-id.md): superseded by 0012
 - [0009](decisions/0009-take-the-protocol-from-an-openapi-schema.md): take the protocol from
   the OpenAPI schema that pi-mission-control publishes
 - [0010](decisions/0010-report-session-details-and-git-state.md): what the extension reports about the session
   and its git repository, and when
 - [0011](decisions/0011-lint-and-format-with-oxlint-and-oxfmt.md): lint with oxlint, format with oxfmt, and
   check both in CI
+- [0012](decisions/0012-catch-up-by-last-entry-and-entry-count.md): what is sent, and how the relay catches up
+  after a reconnect, by the last entry and the entry count
 
 ## Topics
 
